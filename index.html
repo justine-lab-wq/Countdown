@@ -3,50 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Count down</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;overflow-x:hidden;font-family:Cinzel,Georgia,serif;color:#ffe9a8;text-align:center;background:radial-gradient(circle at 50% 35%,#6b4a0c 0%,#2e1f05 55%,#120c02 100%) fixed}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.page{position:relative;z-index:3;min-height:100vh;display:flex;flex-direction:column;padding:16px}
+.page{position:relative;z-index:3;min-height:100cqh;display:flex;flex-direction:column;padding:16px}
 .frame{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 20px;border:2px solid #d9a92e;outline:1px solid #d9a92e;outline-offset:7px;border-radius:18px;background:rgba(25,16,2,.55);box-shadow:0 0 50px rgba(255,200,60,.3)}
 .icons{font-size:2.6rem}
-h1{font-family:'Great Vibes','Segoe Script','Snell Roundhand','Brush Script MT',cursive;font-weight:400;font-size:clamp(3.5rem,13vw,9rem);line-height:1.3;background:linear-gradient(100deg,#b8860b,#ffd966,#fff6cf,#ffd966,#b8860b);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 12px rgba(255,200,60,.45));padding:0 8px}
+h1{font-family:'Great Vibes','Segoe Script','Snell Roundhand','Brush Script MT',cursive;font-weight:400;font-size:clamp(3.5rem,13cqw,9rem);line-height:1.3;background:linear-gradient(100deg,#b8860b,#ffd966,#fff6cf,#ffd966,#b8860b);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 12px rgba(255,200,60,.45));padding:0 8px}
 @keyframes shine{to{background-position:-250% 0}}
-.year{font-size:clamp(2.6rem,9vw,4.5rem);font-weight:700;letter-spacing:8px}
-.name{font-size:clamp(1.8rem,7vw,3.2rem);font-weight:700;letter-spacing:2px;border-bottom:1px dashed #d9a92e;padding:4px 10px;outline:none;overflow-wrap:anywhere;max-width:100%}
-p{font-size:clamp(1.25rem,3.5vw,1.7rem);line-height:1.7;max-width:640px}
+.year{font-size:clamp(2.6rem,9cqw,4.5rem);font-weight:700;letter-spacing:8px}
+.name{font-size:clamp(1.8rem,7cqw,3.2rem);font-weight:700;letter-spacing:2px;border-bottom:1px dashed #d9a92e;padding:4px 10px;outline:none;overflow-wrap:anywhere;max-width:100%}
+p{font-size:clamp(1.25rem,3.5cqw,1.7rem);line-height:1.7;max-width:640px}
 .count{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .count div{min-width:80px;padding:10px;border:1px solid #d9a92e;border-radius:10px;font-size:2rem}
 .count span{display:block;font-size:.8rem}
 .balloon{position:fixed;bottom:-180px;width:56px;height:70px;border-radius:50%;z-index:2;pointer-events:none;opacity:.85;animation:rise linear infinite}
 .balloon::before{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:9px solid #c8961d;border-top:0}
 .balloon::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:90px;margin-top:6px;background:#d9a92e;opacity:.7}
-@keyframes rise{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(25px,-65vh) rotate(5deg)}100%{transform:translate(-10px,calc(-100vh - 360px)) rotate(-4deg)}}
+@keyframes rise{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(25px,-65cqh) rotate(5deg)}100%{transform:translate(-10px,calc(-100cqh - 360px)) rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){h1{animation:none}.balloon{display:none}}
 
 html,body{height:100%;overflow:hidden}
-.page{height:100vh;height:100dvh;min-height:0}
-.frame{min-height:0;gap:2vh;padding:2vh 12px}
-.icons{font-size:min(8vw,5vh)}
-h1{font-size:min(13vw,14vh);line-height:1.25}
-.year{font-size:min(10vw,7vh)}
-.name{font-size:min(6.5vw,5vh)}
-p{font-size:min(4.5vw,3vh);line-height:1.5}
-.count{flex-wrap:nowrap;gap:2vw}
-.count div{min-width:min(18vw,90px);padding:1vh 4px;font-size:min(6vw,4vh)}
-.count span{font-size:min(2.8vw,1.8vh)}
+.page{height:100%;min-height:0}
+.frame{min-height:0;gap:2cqh;padding:2cqh 12px}
+.icons{font-size:min(8cqw,5cqh)}
+h1{font-size:min(13cqw,14cqh);line-height:1.25}
+.year{font-size:min(10cqw,7cqh)}
+.name{font-size:min(6.5cqw,5cqh)}
+p{font-size:min(4.5cqw,3cqh);line-height:1.5}
+.count{flex-wrap:nowrap;gap:2cqw}
+.count div{min-width:min(18cqw,90px);padding:1cqh 4px;font-size:min(6cqw,4cqh)}
+.count span{font-size:min(2.8cqw,1.8cqh)}
 
 [hidden]{display:none!important}
-label{font-size:min(5.5vw,3.5vh)}
-input{width:min(420px,100%);font-family:inherit;font-size:max(16px,min(6vw,4vh));text-align:center;color:#ffe9a8;background:rgba(0,0,0,.4);border:2px solid #d9a92e;border-radius:50px;padding:1.5vh 18px}
-button{font-family:inherit;font-weight:700;font-size:max(16px,min(5vw,3vh));color:#2e1f05;background:linear-gradient(135deg,#fff1b8,#e8b530,#b8860b);border:0;border-radius:50px;padding:1.5vh 40px;cursor:pointer}
+label{font-size:min(5.5cqw,3.5cqh)}
+input{width:min(420px,100%);font-family:inherit;font-size:max(16px,min(6cqw,4cqh));text-align:center;color:#ffe9a8;background:rgba(0,0,0,.4);border:2px solid #d9a92e;border-radius:50px;padding:1.5cqh 18px}
+button{font-family:inherit;font-weight:700;font-size:max(16px,min(5cqw,3cqh));color:#2e1f05;background:linear-gradient(135deg,#fff1b8,#e8b530,#b8860b);border:0;border-radius:50px;padding:1.5cqh 40px;cursor:pointer}
 
-#big{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,12,2,.85);font-weight:700;font-size:min(45vw,55vh);text-shadow:0 0 40px #ffc83c;pointer-events:none}
+#big{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,12,2,.85);font-weight:700;font-size:min(45cqw,55cqh);text-shadow:0 0 40px #ffc83c;pointer-events:none}
+
+/* stage: everything lives here so it can be turned sideways on a portrait phone */
+#stage{position:fixed;top:0;left:0;width:100%;height:100%;overflow:hidden;container-type:size;background:radial-gradient(circle at 50% 35%,#6b4a0c 0%,#2e1f05 55%,#120c02 100%)}
+#stage.rotated{width:100vh;width:100dvh;height:100vw;height:100dvw;left:100vw;left:100dvw;transform-origin:top left;transform:rotate(90deg)}
+canvas,.balloon,#big{position:absolute}
+.page{height:100%}
+
+#fs{position:absolute;top:24px;right:24px;z-index:6;width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;color:#ffe9a8;background:rgba(25,16,2,.6);border:1px solid #d9a92e;border-radius:50%;box-shadow:0 0 12px rgba(255,200,60,.35);transition:opacity .5s,visibility .5s}
+#fs::after{content:"";position:absolute;inset:-6px}
+#fs svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fs.gone{opacity:0;visibility:hidden}
 </style>
 </head>
 <body>
+<div id="stage">
 <canvas id="fx"></canvas>
+<button id="fs" type="button" aria-label="Enter full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 
 <main class="page">
   <form class="frame" id="start">
@@ -68,6 +83,7 @@ button{font-family:inherit;font-weight:700;font-size:max(16px,min(5vw,3vh));colo
 </main>
 
 <div id="big" role="status" hidden></div>
+</div>
 
 <script>
 const $=i=>document.getElementById(i);
@@ -87,12 +103,12 @@ $('start').addEventListener('submit',e=>{
 for(let i=0;i<10;i++){
   const b=document.createElement('div');b.className='balloon';
   b.style.cssText=`left:${i%2?Math.random()*18+2:Math.random()*18+76}%;background:radial-gradient(circle at 30% 30%,#fffbe8,${colors[i%colors.length]} 40%,#8a6208);animation-duration:${11+Math.random()*9}s;animation-delay:${-Math.random()*18}s`;
-  document.body.appendChild(b);
+  $('stage').appendChild(b);
 }
 
 
 const cv=$('fx'),g=cv.getContext('2d');let W,H,sparks=[];
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+function size(){W=cv.width=$('stage').clientWidth;H=cv.height=$('stage').clientHeight}
 addEventListener('resize',size);size();
 const flakes=Array.from({length:130},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.8+.8,s:Math.random()*1.1+.4,p:Math.random()*6}));
 function burst(){
@@ -120,7 +136,7 @@ requestAnimationFrame(draw);
 const party=['#ffd966','#fff6cf','#ff5d73','#6ee7ff','#b388ff','#7dff9b','#ff9f43'];
 const pick=()=>party[Math.random()*party.length|0];
 const sky=document.createElement('canvas'),k=sky.getContext('2d');
-sky.style.zIndex=4;document.body.appendChild(sky);
+sky.style.zIndex=4;$('stage').appendChild(sky);
 
 let audio,noise;
 function unlock(){
@@ -149,24 +165,24 @@ function bang(){
 let bits=[],showEnd=0,running=false,nextRocket=0;
 function explode(x,y){
   bang();
-  const c=pick(),c2=pick(),power=Math.min(innerWidth,innerHeight)/110+1;
+  const c=pick(),c2=pick(),power=Math.min(W,H)/110+1;
   for(let i=0;i<110;i++){
     const a=Math.random()*6.283,v=i<40?power*.45:power*(.8+Math.random()*.3);
     bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.05,drag:.975,life:1,fade:.011,c:i<40?c2:c,size:3});
   }
 }
 function launch(){
-  const H=innerHeight,top=H*(.1+Math.random()*.35);
-  bits.push({x:innerWidth*(.1+Math.random()*.8),y:H,vx:Math.random()*2-1,vy:-Math.sqrt(2*.15*(H-top)),g:.15,drag:1,life:1,fade:0,c:'#fff6cf',size:4,rocket:true});
+  const top=H*(.1+Math.random()*.35);
+  bits.push({x:W*(.1+Math.random()*.8),y:H,vx:Math.random()*2-1,vy:-Math.sqrt(2*.15*(H-top)),g:.15,drag:1,life:1,fade:0,c:'#fff6cf',size:4,rocket:true});
 }
 function surprise(){
   showEnd=performance.now()+60000;
-  for(let i=0;i<220;i++)bits.push({x:Math.random()*innerWidth,y:-Math.random()*innerHeight,vx:Math.random()*2-1,vy:2+Math.random()*3,g:0,drag:1,life:1,fade:0,c:pick(),size:5+Math.random()*5,confetti:true});
-  for(let i=0;i<5;i++)explode(innerWidth*(.15+i*.175),innerHeight*(.2+(i%2)*.2));
+  for(let i=0;i<220;i++)bits.push({x:Math.random()*W,y:-Math.random()*H,vx:Math.random()*2-1,vy:2+Math.random()*3,g:0,drag:1,life:1,fade:0,c:pick(),size:5+Math.random()*5,confetti:true});
+  for(let i=0;i<5;i++)explode(W*(.15+i*.175),H*(.2+(i%2)*.2));
   if(!running){running=true;requestAnimationFrame(animate)}
 }
 function animate(t){
-  if(sky.width!==innerWidth||sky.height!==innerHeight){sky.width=innerWidth;sky.height=innerHeight}
+  if(sky.width!==W||sky.height!==H){sky.width=W;sky.height=H}
   k.clearRect(0,0,sky.width,sky.height);
   if(t<showEnd&&t>nextRocket){launch();nextRocket=t+280}
   const now=bits;bits=[];
@@ -198,6 +214,67 @@ function tick(){
   last=s;
 }
 tick();setInterval(tick,200);
+
+
+const root=document.documentElement,fs=$('fs');
+let full=false,hideTimer,wasHidden=false;
+const fsElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function fit(){
+  $('stage').classList.toggle('rotated',full&&innerHeight>innerWidth);
+  size();
+}
+function setFull(on){
+  full=on;
+  fs.setAttribute('aria-label',on?'Exit full screen':'Enter full screen');
+  fs.title=on?'Exit full screen':'Full screen';
+  fs.querySelector('path').setAttribute('d',on?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5');
+  fit();
+}
+async function toggleFull(){
+  if(full){
+    setFull(false);
+    try{screen.orientation.unlock()}catch(e){}
+    if(fsElement())try{await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}
+    return;
+  }
+  const request=root.requestFullscreen||root.webkitRequestFullscreen;
+  if(request)try{await request.call(root)}catch(e){}
+  try{await screen.orientation.lock('landscape')}catch(e){} /* if refused, fit() turns the page instead */
+  setFull(true);
+}
+function onFsChange(){
+  if(!fsElement()&&full){setFull(false);try{screen.orientation.unlock()}catch(e){}}
+  else fit();
+}
+document.addEventListener('fullscreenchange',onFsChange);
+document.addEventListener('webkitfullscreenchange',onFsChange);
+addEventListener('resize',fit);
+
+function showButton(){
+  fs.classList.remove('gone');
+  clearTimeout(hideTimer);
+  hideTimer=setTimeout(()=>{fs.blur();fs.classList.add('gone')},5000);
+}
+addEventListener('pointerdown',()=>{wasHidden=fs.classList.contains('gone');showButton()},true);
+['pointermove','touchstart','keydown'].forEach(n=>addEventListener(n,showButton,{passive:true}));
+fs.addEventListener('click',e=>{
+  if(wasHidden&&e.detail){wasHidden=false;return} /* first tap only brings it back */
+  toggleFull();
+});
+showButton();
+
+
+let wake=null,asking=false;
+async function keepAwake(){
+  if(!('wakeLock' in navigator)||document.hidden||asking||(wake&&!wake.released))return;
+  asking=true;
+  try{wake=await navigator.wakeLock.request('screen')}catch(e){}
+  asking=false;
+}
+document.addEventListener('visibilitychange',keepAwake);
+addEventListener('pointerup',keepAwake);
+addEventListener('keydown',keepAwake);
+keepAwake();
 </script>
 </body>
 </html>
