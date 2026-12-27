@@ -140,13 +140,11 @@ $('start').addEventListener('submit',e=>{
   $('start').hidden=true;$('party').hidden=false;
 });
 
-
 for(let i=0;i<10;i++){
   const b=document.createElement('div');b.className='balloon';
   b.style.cssText=`left:${i%2?Math.random()*18+2:Math.random()*18+76}%;background:radial-gradient(circle at 30% 30%,#fffbe8,var(--c${i%5}) 40%,color-mix(in srgb,var(--c${i%5}) 45%,#000));animation-duration:${11+Math.random()*9}s;animation-delay:${-Math.random()*18}s`;
   $('stage').appendChild(b);
 }
-
 
 const cv=$('fx'),g=cv.getContext('2d');let W,H,sparks=[];
 function size(){W=cv.width=$('stage').clientWidth;H=cv.height=$('stage').clientHeight}
@@ -264,28 +262,24 @@ function tick(){
 }
 tick();setInterval(tick,200);
 
-/* after midnight the fireworks keep going once the big show ends */
 setInterval(()=>{
   if(still||document.hidden||!$('stage').classList.contains('newyear')||performance.now()<showEnd)return;
   launch();
   if(!running){running=true;requestAnimationFrame(animate)}
 },1200);
 
-/* string lights */
 for(let i=0;i<14;i++){
   const l=document.createElement('b');
   l.style.cssText=`--bulb:var(--c${i%5});animation-delay:${-(i%4)*.3}s`;
   $('lights').appendChild(l);
 }
 
-/* tap anywhere for a firework */
 $('stage').addEventListener('pointerdown',e=>{
   if(still||$('party').hidden||e.target.closest('button,input,label'))return;
   const turned=$('stage').classList.contains('rotated');
   explode(turned?e.clientY:e.clientX,turned?innerWidth-e.clientX:e.clientY);
   if(!running){running=true;requestAnimationFrame(animate)}
 });
-
 
 const root=document.documentElement,fs=$('fs');
 let full=false,hideTimer,wasHidden=false;
@@ -329,11 +323,10 @@ function showButton(){
 addEventListener('pointerdown',()=>{wasHidden=fs.classList.contains('gone');showButton()},true);
 ['pointermove','touchstart','keydown'].forEach(n=>addEventListener(n,showButton,{passive:true}));
 fs.addEventListener('click',e=>{
-  if(wasHidden&&e.detail){wasHidden=false;return} /* first tap only brings it back */
+  if(wasHidden&&e.detail){wasHidden=false;return} 
   toggleFull();
 });
 showButton();
-
 
 let wake=null,asking=false;
 async function keepAwake(){
