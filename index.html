@@ -7,23 +7,26 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Count down</title>
 <style>
+:root{--text:#fff4d6;--accent:#e9bd57;--bg1:#43307a;--bg2:#1a1444;--bg3:#070617;--g1:#e0a030;--g2:#ffd97a;--g3:#fff8e1;--c0:#ffd97a;--c1:#f2b544;--c2:#ffe9b8;--c3:#e98fa6;--c4:#b7a1f7;--glow:255,200,90;--panel:16,11,42}
+
+#stage.newyear{--text:#effdfd;--accent:#85ced1;--bg1:#35a9b0;--bg2:#10606f;--bg3:#06273b;--g1:#5cc3cb;--g2:#85ced1;--g3:#f0ffff;--c0:#85ced1;--c1:#4cc0cd;--c2:#d9f7f5;--c3:#3e98c2;--c4:#ffe3a3;--glow:133,206,209;--panel:4,28,46}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;overflow-x:hidden;font-family:Cinzel,Georgia,serif;color:#ffe9a8;text-align:center;background:radial-gradient(circle at 50% 35%,#6b4a0c 0%,#2e1f05 55%,#120c02 100%) fixed}
+body{min-height:100vh;overflow-x:hidden;font-family:Cinzel,Georgia,serif;color:var(--text);text-align:center;background:radial-gradient(circle at 50% 35%,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%) fixed}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .page{position:relative;z-index:3;min-height:100cqh;display:flex;flex-direction:column;padding:16px}
-.frame{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 20px;border:2px solid #d9a92e;outline:1px solid #d9a92e;outline-offset:7px;border-radius:18px;background:rgba(25,16,2,.55);box-shadow:0 0 50px rgba(255,200,60,.3)}
+.frame{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 20px;border:2px solid var(--accent);outline:1px solid var(--accent);outline-offset:7px;border-radius:18px;background:rgba(var(--panel),.55);box-shadow:0 0 50px rgba(var(--glow),.3)}
 .icons{font-size:2.6rem}
-h1{font-family:'Great Vibes','Segoe Script','Snell Roundhand','Brush Script MT',cursive;font-weight:400;font-size:clamp(3.5rem,13cqw,9rem);line-height:1.3;background:linear-gradient(100deg,#b8860b,#ffd966,#fff6cf,#ffd966,#b8860b);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 12px rgba(255,200,60,.45));padding:0 8px}
+h1{font-family:'Great Vibes','Segoe Script','Snell Roundhand','Brush Script MT',cursive;font-weight:400;font-size:clamp(3.5rem,13cqw,9rem);line-height:1.3;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3),var(--g2),var(--g1));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 12px rgba(var(--glow),.45));padding:0 8px}
 @keyframes shine{to{background-position:-250% 0}}
 .year{font-size:clamp(2.6rem,9cqw,4.5rem);font-weight:700;letter-spacing:8px}
-.name{font-size:clamp(1.8rem,7cqw,3.2rem);font-weight:700;letter-spacing:2px;border-bottom:1px dashed #d9a92e;padding:4px 10px;outline:none;overflow-wrap:anywhere;max-width:100%}
+.name{font-size:clamp(1.8rem,7cqw,3.2rem);font-weight:700;letter-spacing:2px;border-bottom:1px dashed var(--accent);padding:4px 10px;outline:none;overflow-wrap:anywhere;max-width:100%}
 p{font-size:clamp(1.25rem,3.5cqw,1.7rem);line-height:1.7;max-width:640px}
 .count{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.count div{min-width:80px;padding:10px;border:1px solid #d9a92e;border-radius:10px;font-size:2rem}
+.count div{min-width:80px;padding:10px;border:1px solid var(--accent);border-radius:10px;font-size:2rem}
 .count span{display:block;font-size:.8rem}
 .balloon{position:fixed;bottom:-180px;width:56px;height:70px;border-radius:50%;z-index:2;pointer-events:none;opacity:.85;animation:rise linear infinite}
-.balloon::before{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:9px solid #c8961d;border-top:0}
-.balloon::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:90px;margin-top:6px;background:#d9a92e;opacity:.7}
+.balloon::before{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:9px solid var(--c3);border-top:0}
+.balloon::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:90px;margin-top:6px;background:var(--accent);opacity:.7}
 @keyframes rise{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(25px,-65cqh) rotate(5deg)}100%{transform:translate(-10px,calc(-100cqh - 360px)) rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){h1{animation:none}.balloon{display:none}}
 
@@ -41,21 +44,54 @@ p{font-size:min(4.5cqw,3cqh);line-height:1.5}
 
 [hidden]{display:none!important}
 label{font-size:min(5.5cqw,3.5cqh)}
-input{width:min(420px,100%);font-family:inherit;font-size:max(16px,min(6cqw,4cqh));text-align:center;color:#ffe9a8;background:rgba(0,0,0,.4);border:2px solid #d9a92e;border-radius:50px;padding:1.5cqh 18px}
-button{font-family:inherit;font-weight:700;font-size:max(16px,min(5cqw,3cqh));color:#2e1f05;background:linear-gradient(135deg,#fff1b8,#e8b530,#b8860b);border:0;border-radius:50px;padding:1.5cqh 40px;cursor:pointer}
+input{width:min(420px,100%);font-family:inherit;font-size:max(16px,min(6cqw,4cqh));text-align:center;color:var(--text);background:rgba(0,0,0,.4);border:2px solid var(--accent);border-radius:50px;padding:1.5cqh 18px}
+button{font-family:inherit;font-weight:700;font-size:max(16px,min(5cqw,3cqh));color:var(--bg2);background:linear-gradient(135deg,var(--c2),var(--c1),var(--g1));border:0;border-radius:50px;padding:1.5cqh 40px;cursor:pointer}
 
-#big{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(18,12,2,.85);font-weight:700;font-size:min(45cqw,55cqh);text-shadow:0 0 40px #ffc83c;pointer-events:none}
+#big{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(var(--panel),.85);font-weight:700;font-size:min(45cqw,55cqh);text-shadow:0 0 40px rgb(var(--glow));pointer-events:none}
 
-/* stage: everything lives here so it can be turned sideways on a portrait phone */
-#stage{position:fixed;top:0;left:0;width:100%;height:100%;overflow:hidden;container-type:size;background:radial-gradient(circle at 50% 35%,#6b4a0c 0%,#2e1f05 55%,#120c02 100%)}
+#stage{position:fixed;top:0;left:0;width:100%;height:100%;overflow:hidden;container-type:size;background:radial-gradient(circle at 50% 35%,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%)}
 #stage.rotated{width:100vh;width:100dvh;height:100vw;height:100dvw;left:100vw;left:100dvw;transform-origin:top left;transform:rotate(90deg)}
 canvas,.balloon,#big{position:absolute}
 .page{height:100%}
 
-#fs{position:absolute;top:24px;right:24px;z-index:6;width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;color:#ffe9a8;background:rgba(25,16,2,.6);border:1px solid #d9a92e;border-radius:50%;box-shadow:0 0 12px rgba(255,200,60,.35);transition:opacity .5s,visibility .5s}
+#fs{position:absolute;top:24px;right:24px;z-index:6;width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--text);background:rgba(var(--panel),.6);border:1px solid var(--accent);border-radius:50%;box-shadow:0 0 12px rgba(var(--glow),.35);transition:opacity .5s,visibility .5s}
 #fs::after{content:"";position:absolute;inset:-6px}
 #fs svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #fs.gone{opacity:0;visibility:hidden}
+#stage{color:var(--text)}
+
+#lights{position:absolute;top:17px;left:26px;right:70px;z-index:4;display:flex;justify-content:space-between;border-top:1px solid var(--accent);pointer-events:none}
+#lights b{width:9px;height:13px;margin-top:2px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--bulb);box-shadow:0 0 10px 2px var(--bulb);animation:twinkle 1.2s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25;box-shadow:none}}
+.icons i{display:inline-block;font-style:normal;margin:0 .15em;animation:dance 1.2s ease-in-out infinite alternate}
+.icons i:nth-child(2){animation-delay:-.8s}
+.icons i:nth-child(3){animation-delay:-.4s}
+@keyframes dance{from{transform:translateY(4px) rotate(-12deg)}to{transform:translateY(-6px) rotate(12deg)}}
+.year{animation:pulse 1.5s ease-in-out infinite;text-shadow:0 0 18px rgb(var(--glow)),0 0 4px var(--accent)}
+@keyframes pulse{50%{transform:scale(1.09)}}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.actions button{padding:1cqh 22px;font-size:max(14px,min(4cqw,2.6cqh))}
+.hint{font-size:min(3.4cqw,2.2cqh);opacity:.75}
+@media (prefers-reduced-motion:reduce){#lights b,.icons i,.year{animation:none}}
+
+/* color touches */
+.balloon{opacity:.92}
+.balloon::before{border-bottom-color:var(--accent)}
+.frame{background:linear-gradient(160deg,rgba(var(--panel),.66),rgba(var(--panel),.38) 50%,rgba(var(--panel),.66))}
+.name{color:var(--g2);text-shadow:0 0 14px rgba(var(--glow),.45)}
+.year{color:var(--g3)}
+.count div{color:var(--g3);background:linear-gradient(180deg,rgba(var(--glow),.22),rgba(var(--glow),.05));box-shadow:inset 0 0 14px rgba(var(--glow),.18),0 4px 14px rgba(0,0,0,.3)}
+.count span{color:var(--accent)}
+/* dancing emojis tinted to match the background theme */
+.icons i{filter:sepia(1) saturate(2.6) hue-rotate(2deg)}
+#stage.newyear .icons i{filter:sepia(1) saturate(2.6) hue-rotate(140deg)}
+
+/* after midnight */
+.after,#stage.newyear .before{display:none}
+#stage.newyear .after{display:inline}
+#stage.newyear .name{color:var(--g3)}
+#stage.newyear .count div{font-weight:700;font-size:min(7.5cqw,5cqh);padding:1.5cqh 5cqw;color:#06273b;background:linear-gradient(135deg,#f0ffff,#85ced1 55%,#ffe3a3);border:0;border-radius:50px;box-shadow:0 0 28px rgba(var(--glow),.8)}
+#stage.newyear h1{background-image:linear-gradient(100deg,#d9f7f5,#fff,#ffe3a3,#fff,#d9f7f5)}
 </style>
 </head>
 <body>
@@ -63,9 +99,11 @@ canvas,.balloon,#big{position:absolute}
 <canvas id="fx"></canvas>
 <button id="fs" type="button" aria-label="Enter full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
 
+<div id="lights" aria-hidden="true"></div>
+
 <main class="page">
   <form class="frame" id="start">
-    <div class="icons" aria-hidden="true">✨🌟✨</div>
+    <div class="icons" aria-hidden="true"><i>🎊</i><i>🥂</i><i>🎉</i></div>
     <h1>Happy New Year</h1>
     <label for="surname">Enter your family name</label>
     <input id="surname" type="text" autocapitalize="words" placeholder="Enter Here" maxlength="40" autocomplete="off" enterkeyhint="go" required autofocus>
@@ -73,12 +111,13 @@ canvas,.balloon,#big{position:absolute}
   </form>
 
   <div class="frame" id="party" hidden>
-    <div class="icons" aria-hidden="true">✨🌟✨</div>
+    <div class="icons" aria-hidden="true"><i>🎊</i><i>🥂</i><i>🎉</i></div>
     <h1>Happy New Year</h1>
     <div class="year">2027</div>
     <div class="name" id="family"></div>
-    <p>Cheers to new beginnings, good health, and prosperity for the whole family!</p>
+    <p><span class="before">Cheers to new beginnings, good health, and prosperity for the whole family!</span><span class="after">2027 is here! May this year bring your family joy, good health, and prosperity!</span></p>
     <div class="count" id="count"></div>
+    <div class="actions" id="actions"></div>
   </div>
 </main>
 
@@ -88,7 +127,9 @@ canvas,.balloon,#big{position:absolute}
 <script>
 const $=i=>document.getElementById(i);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const colors=['#ffd966','#e8b530','#fff1b8','#c8961d','#f5c542'];
+const gold=['#ffd97a','#f2b544','#ffe9b8','#e98fa6','#b7a1f7'];
+const aqua=['#85ced1','#4cc0cd','#d9f7f5','#3e98c2','#ffe3a3'];
+const colors=[...gold];
 
 
 $('start').addEventListener('submit',e=>{
@@ -102,7 +143,7 @@ $('start').addEventListener('submit',e=>{
 
 for(let i=0;i<10;i++){
   const b=document.createElement('div');b.className='balloon';
-  b.style.cssText=`left:${i%2?Math.random()*18+2:Math.random()*18+76}%;background:radial-gradient(circle at 30% 30%,#fffbe8,${colors[i%colors.length]} 40%,#8a6208);animation-duration:${11+Math.random()*9}s;animation-delay:${-Math.random()*18}s`;
+  b.style.cssText=`left:${i%2?Math.random()*18+2:Math.random()*18+76}%;background:radial-gradient(circle at 30% 30%,#fffbe8,var(--c${i%5}) 40%,color-mix(in srgb,var(--c${i%5}) 45%,#000));animation-duration:${11+Math.random()*9}s;animation-delay:${-Math.random()*18}s`;
   $('stage').appendChild(b);
 }
 
@@ -121,7 +162,7 @@ function draw(t){
   g.clearRect(0,0,W,H);
   for(const f of flakes){
     if(!still){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}}
-    g.globalAlpha=.55+.45*Math.sin(t/300+f.p);g.fillStyle='#ffd966';
+    g.globalAlpha=.55+.45*Math.sin(t/300+f.p);g.fillStyle=colors[0];
     g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill();
   }
   sparks=sparks.filter(q=>q.life>0);
@@ -134,7 +175,8 @@ function draw(t){
 requestAnimationFrame(draw);
 
 const party=['#ffd966','#fff6cf','#ff5d73','#6ee7ff','#b388ff','#7dff9b','#ff9f43'];
-const pick=()=>party[Math.random()*party.length|0];
+const partyNew=['#85ced1','#d4f4f4','#ffffff','#3fc6d0','#a8e0e2','#5fb8bd','#7ff0e4','#ffe3a3'];
+const pick=()=>{const p=$('stage').classList.contains('newyear')?partyNew:party;return p[Math.random()*p.length|0]};
 const sky=document.createElement('canvas'),k=sky.getContext('2d');
 sky.style.zIndex=4;$('stage').appendChild(sky);
 
@@ -198,11 +240,18 @@ function animate(t){
   else{running=false;k.clearRect(0,0,sky.width,sky.height)}
 }
 
-let target=new Date(2027,0,1).getTime(),last=null;
+const newYear=new Date(2027,0,1).getTime();
+let target=newYear,last=null;
+function theme(on){
+  if($('stage').classList.contains('newyear')===on)return;
+  $('stage').classList.toggle('newyear',on);
+  colors.splice(0,colors.length,...(on?aqua:gold));
+}
 function tick(){
   const s=Math.max(0,Math.ceil((target-Date.now())/1000));
   $('count').innerHTML=s===0?'<div>Welcome 2027! 🎉</div>':
     [['Days',s/86400|0],['Hours',(s/3600|0)%24],['Mins',(s/60|0)%60],['Secs',s%60]].map(([l,v])=>`<div>${v}<span>${l}</span></div>`).join('');
+  theme(s===0);
   if(s===last)return;
   const big=$('big');
   if(s>0&&s<=10){
@@ -214,6 +263,28 @@ function tick(){
   last=s;
 }
 tick();setInterval(tick,200);
+
+/* after midnight the fireworks keep going once the big show ends */
+setInterval(()=>{
+  if(still||document.hidden||!$('stage').classList.contains('newyear')||performance.now()<showEnd)return;
+  launch();
+  if(!running){running=true;requestAnimationFrame(animate)}
+},1200);
+
+/* string lights */
+for(let i=0;i<14;i++){
+  const l=document.createElement('b');
+  l.style.cssText=`--bulb:var(--c${i%5});animation-delay:${-(i%4)*.3}s`;
+  $('lights').appendChild(l);
+}
+
+/* tap anywhere for a firework */
+$('stage').addEventListener('pointerdown',e=>{
+  if(still||$('party').hidden||e.target.closest('button,input,label'))return;
+  const turned=$('stage').classList.contains('rotated');
+  explode(turned?e.clientY:e.clientX,turned?innerWidth-e.clientX:e.clientY);
+  if(!running){running=true;requestAnimationFrame(animate)}
+});
 
 
 const root=document.documentElement,fs=$('fs');
